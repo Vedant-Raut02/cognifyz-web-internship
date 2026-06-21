@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Level 2 – Vedant Raut | Cognifyz Internship</title>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --accent: #6c63ff;
+      --accent2: #ff6584;
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --border: #2a2d3a;
+      --text: #e8e8f0;
+      --muted: #8888aa;
+    }
+
+    body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; }
+
+    /* ── NAVBAR (Task 2 – Hamburger menu) ── */
+    .navbar {
+      background: rgba(15,17,23,0.95) !important;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .navbar-brand {
+      font-weight: 800; font-size: 1.2rem;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .navbar-toggler { border-color: var(--border); }
+    .navbar-toggler-icon {
+      filter: invert(1);
+    }
+    .nav-link { color: var(--muted) !important; font-weight: 500; transition: color 0.2s; }
+    .nav-link:hover { color: var(--text) !important; }
+    .navbar-collapse { background: var(--surface); }
+    @media(min-width: 992px) { .navbar-collapse { background: transparent; } }
+
+    /* ── HERO ── */
+    .hero-section {
+      padding: 6rem 1rem 4rem;
+      text-align: center;
+      background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(108,99,255,0.15), transparent);
+    }
+    .hero-section .badge-pill {
+      display: inline-block; padding: 0.4rem 1rem;
+      background: rgba(108,99,255,0.15); border: 1px solid rgba(108,99,255,0.3);
+      border-radius: 100px; font-size: 0.78rem; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 1.2rem;
+    }
+    .hero-section h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 800; letter-spacing: -1px; margin-bottom: 1rem;
+    }
+    .hero-section h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-section p { color: var(--muted); max-width: 500px; margin: 0 auto 2rem; }
+
+    /* ── SECTION LABELS ── */
+    .section-label {
+      font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--accent); font-weight: 600; margin-bottom: 0.3rem;
+    }
+    .section-title {
+      font-size: 1.8rem; font-weight: 700;
+      letter-spacing: -0.5px; margin-bottom: 2rem;
+    }
+    section { padding: 4rem 0; border-top: 1px solid var(--border); }
+
+    /* ── TASK 1: Bootstrap Card Component ── */
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border) !important;
+      border-radius: 14px !important;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+      height: 100%;
+    }
+    .skill-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 48px rgba(108,99,255,0.2) !important;
+    }
+    .card-img-placeholder {
+      height: 160px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+    }
+    .skill-card .card-body { padding: 1.4rem; }
+    .skill-card .card-title { font-weight: 700; font-size: 1.05rem; color: var(--text); }
+    .skill-card .card-text { color: var(--muted); font-size: 0.88rem; }
+    .skill-tag {
+      display: inline-block; padding: 0.2rem 0.6rem;
+      background: rgba(108,99,255,0.15); border: 1px solid rgba(108,99,255,0.25);
+      border-radius: 6px; font-size: 0.73rem; color: var(--accent);
+      margin: 0.2rem 0.1rem;
+    }
+
+    /* ── TASK 1: Bootstrap Grid Layout ── */
+    .grid-demo .grid-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.4rem 1rem;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .grid-demo .grid-item .icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .grid-demo .grid-item h5 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .grid-demo .grid-item p { font-size: 0.8rem; color: var(--muted); margin: 0; }
+
+    /* ── TASK 2: Responsive Design Demo ── */
+    .responsive-demo {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+    }
+    .responsive-demo .res-row {
+      display: flex; gap: 1rem; margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .res-box {
+      flex: 1; min-width: 140px;
+      border-radius: 8px; padding: 1rem;
+      text-align: center; font-size: 0.82rem; font-weight: 600;
+    }
+    .res-box.full  { background: rgba(108,99,255,0.2); border: 1px solid rgba(108,99,255,0.35); color: var(--accent); }
+    .res-box.half  { background: rgba(255,101,132,0.15); border: 1px solid rgba(255,101,132,0.3); color: var(--accent2); }
+    .res-box.third { background: rgba(67,233,123,0.1); border: 1px solid rgba(67,233,123,0.25); color: #43e97b; }
+    .resize-note {
+      font-size: 0.8rem; color: var(--muted);
+      text-align: center; margin-top: 1rem;
+    }
+
+    /* Media query demo – actual responsive behavior */
+    @media (max-width: 576px) {
+      .res-box { min-width: 100%; }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 2rem 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     TASK 2 – Hamburger Navigation (Bootstrap Navbar)
+     Collapses on screens < 992px
+══════════════════════════════════════ -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">Vedant Raut</a>
+    <!-- Hamburger toggle (visible on mobile) -->
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navMenu"
+            aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto gap-lg-2">
+        <li class="nav-item"><a class="nav-link" href="#cards">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#grid">Grid</a></li>
+        <li class="nav-item"><a class="nav-link" href="#responsive">Responsive</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<div class="hero-section">
+  <div class="badge-pill">Level 2 · Cognifyz Internship</div>
+  <h1>Responsive <span>Web Design</span></h1>
+  <p>Bootstrap-powered layouts, card components, responsive grids, and a hamburger menu — all in one page.</p>
+</div>
+
+<!-- ══════════════════════════════════════
+     TASK 1 – Bootstrap Card Components
+══════════════════════════════════════ -->
+<section id="cards">
+  <div class="container">
+    <p class="section-label">Task 1 · Front-end Framework</p>
+    <h2 class="section-title">Skill Cards</h2>
+    <!-- Bootstrap responsive grid: 1 col mobile → 2 tablet → 3 desktop -->
+    <div class="row g-4">
+
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="skill-card card border-0 shadow-sm">
+          <div class="card-img-placeholder" style="background: linear-gradient(135deg,#1a1d27,#2a2560);">🌐</div>
+          <div class="card-body">
+            <h5 class="card-title">HTML & CSS</h5>
+            <p class="card-text">Building semantic, accessible markup and crafting pixel-perfect layouts.</p>
+            <span class="skill-tag">HTML5</span>
+            <span class="skill-tag">CSS3</span>
+            <span class="skill-tag">Flexbox</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="skill-card card border-0 shadow-sm">
+          <div class="card-img-placeholder" style="background: linear-gradient(135deg,#1a1d27,#25402a);">⚡</div>
+          <div class="card-body">
+            <h5 class="card-title">JavaScript</h5>
+            <p class="card-text">Bringing interactivity to the browser with vanilla JS and modern ES6+ features.</p>
+            <span class="skill-tag">ES6+</span>
+            <span class="skill-tag">DOM</span>
+            <span class="skill-tag">Events</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="skill-card card border-0 shadow-sm">
+          <div class="card-img-placeholder" style="background: linear-gradient(135deg,#1a1d27,#3a1f2a);">📱</div>
+          <div class="card-body">
+            <h5 class="card-title">Bootstrap 5</h5>
+            <p class="card-text">Rapid prototyping with the world's most popular CSS framework and grid system.</p>
+            <span class="skill-tag">Bootstrap</span>
+            <span class="skill-tag">Grid</span>
+            <span class="skill-tag">Components</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     TASK 1 – Bootstrap Grid Layout
+══════════════════════════════════════ -->
+<section id="grid">
+  <div class="container grid-demo">
+    <p class="section-label">Task 1 · Grid Layout</p>
+    <h2 class="section-title">Bootstrap Grid</h2>
+    <div class="row">
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="grid-item">
+          <div class="icon">🎨</div>
+          <h5>Design</h5>
+          <p>UI/UX & visual design principles</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="grid-item">
+          <div class="icon">💻</div>
+          <h5>Frontend</h5>
+          <p>HTML, CSS, JS & frameworks</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="grid-item">
+          <div class="icon">🔧</div>
+          <h5>Backend</h5>
+          <p>APIs, databases & server logic</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="grid-item">
+          <div class="icon">🚀</div>
+          <h5>Deploy</h5>
+          <p>Git, CI/CD & cloud hosting</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     TASK 2 – Responsive Design (CSS media queries demo)
+══════════════════════════════════════ -->
+<section id="responsive">
+  <div class="container">
+    <p class="section-label">Task 2 · Responsive Design</p>
+    <h2 class="section-title">Adapts to Every Screen</h2>
+    <div class="responsive-demo">
+      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:1.5rem;">
+        Resize your browser window — these blocks reflow using CSS media queries:
+      </p>
+      <!-- Full width row -->
+      <div class="res-row">
+        <div class="res-box full" style="flex-basis:100%">Full Width (col-12) — always spans 100%</div>
+      </div>
+      <!-- Two halves -->
+      <div class="res-row">
+        <div class="res-box half">Half (col-md-6) — stacks on mobile</div>
+        <div class="res-box half">Half (col-md-6) — stacks on mobile</div>
+      </div>
+      <!-- Three thirds -->
+      <div class="res-row">
+        <div class="res-box third">Third (col-lg-4)</div>
+        <div class="res-box third">Third (col-lg-4)</div>
+        <div class="res-box third">Third (col-lg-4)</div>
+      </div>
+      <p class="resize-note">📐 Try resizing — on mobile all boxes stack into a single column</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Vedant Raut · Cognifyz IT Solutions Internship · Level 2
+</footer>
+
+<!-- Bootstrap 5 JS (needed for hamburger toggle) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

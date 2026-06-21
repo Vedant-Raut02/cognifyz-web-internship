@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Level 1 – Vedant Raut | Cognifyz Internship</title>
+  <style>
+    /* ── TOKENS ── */
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --border: #2a2d3a;
+      --accent: #6c63ff;
+      --accent2: #ff6584;
+      --text: #e8e8f0;
+      --muted: #8888aa;
+      --radius: 14px;
+      --font-display: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-display);
+      line-height: 1.6;
+    }
+
+    /* ── NAV (Task 1 – Navigation Menu) ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(15,17,23,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem;
+    }
+    .nav-brand {
+      font-size: 1.2rem; font-weight: 700;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.95rem; font-weight: 500;
+      transition: color 0.2s;
+      position: relative; padding-bottom: 4px;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--accent); transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ── HERO (Task 1 – Webpage with heading, paragraph, image) ── */
+    .hero {
+      min-height: 80vh;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; text-align: center;
+      padding: 4rem 2rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(108,99,255,0.18), transparent);
+    }
+    .hero-eyebrow {
+      font-size: 0.78rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1rem; font-weight: 600;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 800; line-height: 1.1;
+      letter-spacing: -1.5px;
+      max-width: 700px; margin-bottom: 1.2rem;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-width: 540px; color: var(--muted);
+      font-size: 1.05rem; margin-bottom: 2rem;
+    }
+    .hero-img {
+      width: min(420px, 90%); border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 64px rgba(108,99,255,0.2);
+      margin-top: 2rem;
+      background: linear-gradient(135deg, #1a1d27 0%, #2a2560 100%);
+      aspect-ratio: 16/9;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem; position: relative; overflow: hidden;
+    }
+    .hero-img::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(108,99,255,0.15), rgba(255,101,132,0.1));
+    }
+    .hero-img span { position: relative; z-index: 1; }
+
+    /* ── SECTION wrapper ── */
+    section {
+      max-width: 900px; margin: 0 auto;
+      padding: 4rem 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .section-label {
+      font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.5rem; font-weight: 600;
+    }
+    section h2 {
+      font-size: 1.8rem; font-weight: 700;
+      margin-bottom: 1.5rem; letter-spacing: -0.5px;
+    }
+
+    /* ── FORM (Task 1 – Basic Form) ── */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      max-width: 440px;
+    }
+    .form-card label {
+      display: block; font-size: 0.85rem;
+      color: var(--muted); margin-bottom: 0.4rem; font-weight: 500;
+    }
+    .form-card input[type="text"] {
+      width: 100%; padding: 0.75rem 1rem;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; color: var(--text);
+      font-size: 0.95rem; outline: none;
+      transition: border-color 0.2s;
+      margin-bottom: 1rem;
+    }
+    .form-card input[type="text"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(108,99,255,0.15);
+    }
+    .btn {
+      display: inline-block; padding: 0.75rem 1.8rem;
+      background: var(--accent); color: #fff;
+      border: none; border-radius: 8px;
+      font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn:hover { opacity: 0.88; transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    #form-msg {
+      margin-top: 1rem; font-size: 0.9rem;
+      color: var(--accent); min-height: 1.4em;
+    }
+
+    /* ── JS TASKS (Task 2) ── */
+    .js-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+    }
+    .js-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+    }
+    .js-card h3 { font-size: 1rem; margin-bottom: 1rem; }
+
+    /* Color button */
+    #colorBtn {
+      padding: 0.7rem 1.4rem;
+      border: none; border-radius: 8px;
+      font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; transition: background 0.4s, color 0.4s;
+      background: var(--accent); color: #fff; width: 100%;
+    }
+    #colorLabel { margin-top: 0.6rem; font-size: 0.8rem; color: var(--muted); }
+
+    /* Greeting */
+    #greetBox {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 1rem;
+      font-size: 1rem; text-align: center; min-height: 3.5rem;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text);
+    }
+
+    /* Calculator */
+    .calc { display: flex; flex-direction: column; gap: 0.6rem; }
+    .calc-row { display: flex; gap: 0.5rem; }
+    .calc input[type="number"] {
+      flex: 1; padding: 0.6rem 0.8rem;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; color: var(--text);
+      font-size: 0.95rem; outline: none;
+    }
+    .calc input[type="number"]:focus { border-color: var(--accent); }
+    .calc .btn { width: 100%; margin-top: 0.2rem; }
+    #calcResult {
+      margin-top: 0.6rem; padding: 0.75rem;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; font-size: 1rem;
+      text-align: center; min-height: 2.8rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     TASK 1 – Navigation Menu (3 links)
+══════════════════════════════════════ -->
+<nav>
+  <span class="nav-brand">Vedant Raut</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#tasks">JS Tasks</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════════════════════════════
+     TASK 1 – Webpage: Heading + Paragraph + Image
+══════════════════════════════════════ -->
+<div class="hero" id="about">
+  <p class="hero-eyebrow">Cognifyz IT Solutions · Web Dev Intern</p>
+  <h1>Hi, I'm <span>Vedant Raut</span> 👋</h1>
+  <p>
+    Web Development Intern at Cognifyz Technologies, passionate about building
+    clean, fast, and responsive web experiences using HTML, CSS, and JavaScript.
+  </p>
+  <!-- Image placeholder (using emoji art since external URLs aren't available) -->
+  <div class="hero-img" role="img" aria-label="Developer illustration">
+    <span>💻</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     TASK 1 – Basic Form (input + submit)
+══════════════════════════════════════ -->
+<section id="contact">
+  <p class="section-label">Task 1 · Form</p>
+  <h2>Get in Touch</h2>
+  <div class="form-card">
+    <label for="nameInput">Your Name</label>
+    <input type="text" id="nameInput" placeholder="e.g. Cognifyz Team" />
+    <button class="btn" onclick="handleSubmit()">Submit</button>
+    <p id="form-msg"></p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     TASK 2 – JavaScript Tasks
+══════════════════════════════════════ -->
+<section id="tasks">
+  <p class="section-label">Task 2 · JavaScript</p>
+  <h2>Interactive Features</h2>
+  <div class="js-grid">
+
+    <!-- JS Task 1: Color-changing button -->
+    <div class="js-card">
+      <h3>🎨 Color Change Button</h3>
+      <button id="colorBtn" onclick="changeColor()">Click to Change Color</button>
+      <p id="colorLabel">Current color: #6c63ff</p>
+    </div>
+
+    <!-- JS Task 2: Time-based greeting -->
+    <div class="js-card">
+      <h3>⏰ Time-based Greeting</h3>
+      <div id="greetBox">Loading greeting…</div>
+    </div>
+
+    <!-- JS Task 3: Calculator -->
+    <div class="js-card">
+      <h3>🧮 Calculator</h3>
+      <div class="calc">
+        <div class="calc-row">
+          <input type="number" id="num1" placeholder="Number 1" />
+          <input type="number" id="num2" placeholder="Number 2" />
+        </div>
+        <button class="btn" onclick="calculate()">Add</button>
+        <div id="calcResult">—</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Vedant Raut · Cognifyz IT Solutions Internship · Level 1
+</footer>
+
+<script>
+  /* ── Form Submit ── */
+  function handleSubmit() {
+    const val = document.getElementById('nameInput').value.trim();
+    const msg = document.getElementById('form-msg');
+    if (!val) { msg.style.color = '#ff6584'; msg.textContent = 'Please enter your name!'; return; }
+    msg.style.color = '#6c63ff';
+    msg.textContent = `✅ Thanks, ${val}! Message received.`;
+    document.getElementById('nameInput').value = '';
+  }
+
+  /* ── Color Change Button ── */
+  const colors = ['#6c63ff','#ff6584','#43e97b','#f7971e','#2196f3','#e040fb','#00bcd4'];
+  let colorIdx = 0;
+  function changeColor() {
+    colorIdx = (colorIdx + 1) % colors.length;
+    const btn = document.getElementById('colorBtn');
+    btn.style.background = colors[colorIdx];
+    document.getElementById('colorLabel').textContent = `Current color: ${colors[colorIdx]}`;
+  }
+
+  /* ── Time-based Greeting ── */
+  function showGreeting() {
+    const h = new Date().getHours();
+    let emoji, msg;
+    if (h >= 5 && h < 12)       { emoji = '🌅'; msg = 'Good Morning! Rise and code! ☕'; }
+    else if (h >= 12 && h < 17) { emoji = '☀️'; msg = 'Good Afternoon! Keep building! 💪'; }
+    else if (h >= 17 && h < 21) { emoji = '🌇'; msg = 'Good Evening! Almost there! 🚀'; }
+    else                         { emoji = '🌙'; msg = 'Good Night! Rest well, coder! 😴'; }
+    document.getElementById('greetBox').textContent = `${emoji} ${msg}`;
+  }
+  showGreeting();
+
+  /* ── Calculator ── */
+  function calculate() {
+    const a = parseFloat(document.getElementById('num1').value);
+    const b = parseFloat(document.getElementById('num2').value);
+    const res = document.getElementById('calcResult');
+    if (isNaN(a) || isNaN(b)) { res.style.color = '#ff6584'; res.textContent = '⚠️ Enter two valid numbers'; return; }
+    res.style.color = '#43e97b';
+    res.textContent = `${a} + ${b} = ${a + b}`;
+  }
+</script>
+</body>
+</html>
